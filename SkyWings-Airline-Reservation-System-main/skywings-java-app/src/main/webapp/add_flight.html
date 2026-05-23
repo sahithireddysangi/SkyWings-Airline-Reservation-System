@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Flight</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://media.istockphoto.com/id/486836087/photo/business-travel.jpg?s=612x612&w=0&k=20&c=B2jcARGGKEQBsc4sl9unuKd9FlkjUkl3jD6MsXYH5Ac=') no-repeat center center fixed; /* Replace with your image URL */
+      background-size: cover;
+      padding: 30px;
+      color: #333;
+    }
+    h2 {
+      text-align: center;
+      color: #1b1111;
+      text-shadow: 2px 2px 4px rgba(85, 77, 77, 0.7);
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="time"] {
+      width: 96%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: #007BFF;
+      outline: none;
+    }
+    input[type="submit"] {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    input[type="submit"]:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Add New Flight</h2>
+  <form action="addFlight" method="post">
+    <label for="flight_no">Flight Number</label>
+    <input type="text" id="flight_no" name="flight_no" required>
+
+    <label for="source">Source City</label>
+    <input type="text" id="source" name="source" required>
+
+    <label for="destination">Destination City</label>
+    <input type="text" id="destination" name="destination" required>
+
+    <label for="departure">Departure Time</label>
+    <input type="text" id="departure" name="departure" placeholder="e.g. 10:00 AM" required>
+
+    <label for="arrival">Arrival Time</label>
+    <input type="text" id="arrival" name="arrival" placeholder="e.g. 12:30 PM" required>
+
+    <label for="seats">Total Seats</label>
+    <input type="number" id="seats" name="seats" min="1" required>
+    <label for="seats">Price</label>
+    <input type="number" id ="price" name="price" placeholder="Ticket Price (INR)" step="1" required>
+
+    <input type="submit" value="Add Flight">
+  </form>
+
+</body>
+</html>

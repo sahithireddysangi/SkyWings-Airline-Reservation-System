@@ -1,0 +1,27 @@
+# Eclipse
+.metadata/
+.classpath
+.project
+.settings/
+
+# Java build folders
+build/
+target/
+bin/
+
+# Tomcat temp
+tmp/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Vosk model
+vosk-model-en-us-0.22/
+
+# Generated tickets
+tickets/
+
+# OS files
+Thumbs.db
+.DS_Store

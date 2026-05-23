@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - SkyWings</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: url('https://static.vecteezy.com/system/resources/thumbnails/057/936/820/small_2x/modern-white-airplane-passenger-aircraft-parked-on-runway-gleaming-under-golden-sunset-airport-at-light-terminal-photo.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dashboard-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      max-width: 450px;
+      margin: 100px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .dashboard-container h2 {
+      margin-bottom: 30px;
+      color: #002f6c;
+    }
+
+    .dashboard-buttons a {
+      display: inline-block;
+      margin: 10px;
+      padding: 14px 24px;
+      background-color: #002f6c;
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .dashboard-buttons a:hover {
+      background-color: #1a4a8a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>SkyWings ✈️</h1>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="dashboard-container">
+    <h2>Admin Control Panel</h2>
+    <div class="dashboard-buttons">
+      <a href="add_flight.html">➕ Add Flight</a>
+      <a href="ManageFlightsServlet" class="dashboard-btn">🛠️ Manage Flights</a>
+      <a href="ViewBookingsServlet" class="dashboard-link">📋 View All Bookings</a>
+      <a href="index.html">🚪 Logout</a> <!-- Logout button -->
+    </div>
+  </div>
+
+</body>
+</html>

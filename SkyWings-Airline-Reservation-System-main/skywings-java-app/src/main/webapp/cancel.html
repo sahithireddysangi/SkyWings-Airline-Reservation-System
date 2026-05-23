@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cancel Flight - SkyWings</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/vosk-browser/dist/recognizer.js"></script>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: url('https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      max-width: 500px;
+      margin: 100px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    .form-container h2 {
+      margin-bottom: 25px;
+      color: #002f6c;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+
+    .btn {
+      background-color: #002f6c;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #1a4a8a;
+    }
+
+    .mic-btn {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .mic-btn:hover {
+      background: #d93636;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>SkyWings ✈️</h1>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <!-- Cancel Booking Form -->
+  <div class="form-container">
+    <h2>Cancel Your Booking</h2>
+
+    <!-- Voice Mic Button -->
+    <!--  <button onclick="startMic()" class="mic-btn">🎤 Speak to Cancel</button>-->
+
+    <form action="CancelBookingServlet" method="post">
+      <input type="email" name="email" id="email" placeholder="Enter Your Email" required>
+      <button type="submit" class="btn">View My Bookings</button>
+    </form>
+  </div>
+
+  <!-- Vosk Voice Script -->
+<script>
+  async function startMic() {
+    alert("🎤 Speak: Cancel my booking for Delhi to Mumbai");
+
+    try {
+      const res = await fetch("http://localhost:5500/cancel"); // Flask server URL
+      const data = await res.json();
+
+      console.log("🎧 Voice Response:", data);
+
+      if (data.email) {
+        document.querySelector('input[name="email"]').value = data.email;
+        alert("✅ Email filled from voice! Submitting...");
+        document.forms[0].submit(); // Submit form
+      } else {
+        alert("❌ Could not detect email. Try again.");
+      }
+    } catch (err) {
+      console.error("❌ Voice error:", err);
+      alert("❌ Failed to use voice recognition.");
+    }
+  }
+</script>
+
+</body>
+</html>

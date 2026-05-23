@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - SkyWings</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      /*background: url('https://images.unsplash.com/photo-1581942194569-008b40ff1fa6?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;*/
+      background-color: #94c5ee;
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .form-container h2 {
+      margin-bottom: 25px;
+      color: #002f6c;
+    }
+
+    .form-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+
+    .btn {
+      background-color: #002f6c;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: #1a4a8a;
+    }
+
+    a {
+      color: #002f6c;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+  <script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const error = urlParams.get('error');
+  if (error === 'email_exists') {
+    document.write("<p style='color: red;'>⚠️ This email is already registered. Please login or use a different email.</p>");
+  } else if (error === 'server_error') {
+    document.write("<p style='color: red;'>❌ Server error occurred. Please try again later.</p>");
+  }
+</script>
+    <h2>Create a SkyWings Account</h2>
+    <form action="RegisterServlet" method="post">
+  <input type="text" name="name" placeholder="Full Name" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" required>
+
+  <div class="form-group">
+    <label for="role">Choose Role</label>
+    <select name="role" id="role" required class="styled-select">
+      <option value="user">User</option>
+      <option value="admin">Admin</option>
+    </select>
+  </div>
+  
+  <button type="submit" class="btn">Register</button>
+</form>
+
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+</body>
+</html>

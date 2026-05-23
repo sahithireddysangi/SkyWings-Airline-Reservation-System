@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Flight - SkyWings</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: url('https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #002f6c;
+      padding: 15px 30px;
+    }
+
+    .navbar h1 {
+      color: white;
+    }
+
+    .navbar a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      max-width: 500px;
+      margin: 100px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    .form-container h2 {
+      margin-bottom: 25px;
+      color: #002f6c;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }	
+
+    .btn {
+      background-color: #002f6c;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #1a4a8a;
+    }
+
+    .mic-btn {
+      background: #ffce00;
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .mic-btn:hover {
+      background: #e6b800;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>SkyWings ✈️</h1>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="form-container">
+    <h2>Book Your Flight</h2>
+
+    <!-- 🎤 Mic Button -->
+<button onclick="startVoiceBooking()" class="mic-btn">🎤 Speak to Book</button>
+    
+
+    <form id="bookForm" action="BookFlightServlet" method="post">
+    
+      <input type="text" name="email" placeholder="Your Email" required>
+      <input type="text" name="source" placeholder="From" required>
+      <input type="text" name="destination" placeholder="To" required>
+      <input type="date" name="date" required>
+      <input type="number" name="passengers" placeholder="Passengers" required>
+      <button type="submit" class="btn">Book Flight</button>
+    </form>
+  </div>
+
+
+
+<!-- ✅ Your custom script -->
+<script>
+  async function startVoiceBooking() {
+    alert("🎙️ Speak: Book flight from Delhi to Mumbai on April 25 for 2 passengers");
+
+    try {
+      const res = await fetch("http://localhost:5500/listen");
+      const data = await res.json();
+
+      console.log("🎧 Voice Response:", data);
+
+      if (data.source) document.querySelector('input[name="source"]').value = data.source;
+      if (data.destination) document.querySelector('input[name="destination"]').value = data.destination;
+      if (data.date) document.querySelector('input[name="date"]').value = data.date;
+      if (data.passengers) document.querySelector('input[name="passengers"]').value = data.passengers;
+
+      if (!data.source || !data.destination || !data.date) {
+        alert("⚠️ Voice fill incomplete. Please check manually.");
+        return;
+      }
+
+      alert("✅ Voice form filled. Submitting...");
+      document.getElementById("bookForm").submit();
+
+    } catch (err) {
+      alert("❌ Voice recognition failed.");
+      console.error(err);
+    }
+  }
+</script>
+
+
+
+
+
+</body>
+</html>
